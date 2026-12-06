@@ -1,54 +1,49 @@
 ---
+import BlogCard from "@/components/BlogCard.astro"
 import MetaPage from "@/components/MetaPage.astro"
+import ProjectCard from "@/components/ProjectCard.astro"
 import Layout from "@/layouts/Layout.astro"
+import { getPosts } from "@/lib/content"
+import { getCollection } from "astro:content"
+
+const posts = (await getPosts()).slice(0, 5)
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) =>
+    (b.data.startDate?.getTime() ?? 0) - (a.data.startDate?.getTime() ?? 0),
+)
 ---
 
 <Layout>
   <MetaPage slot="head" />
   <dictionary-entry>
-    <h1>er·u·dite</h1>
-    <etymology-span>
-      <ipa-span>/ˈer(y)əˌdīt/</ipa-span>
-      adj. [L. <i>ēruditus</i>, instructed, pp. of <i>ērudīre</i> to instruct,
-      polish, lit. to free from roughness, f. ē- out + <i>rudis</i> rough,
-      untrained]
-    </etymology-span>
-    <ol>
-      <li>
-        having or showing deep, wide-ranging knowledge acquired through study;
-        learned (<i>an erudite scholar</i>).
-      </li>
-      <li>
-        (of writing, speech, or argument) reflecting such knowledge; scholarly (<i
-          >an erudite footnote</i
-        >).
-      </li>
-    </ol>
-    <hr>
+    <h1>Hola, soy Juampi</h1>
     <prose-content>
       <p>
-        astro-erudite is
-        <a href="https://enscribe.dev" target="_blank" rel="noopener noreferrer"
-          >enscribe</a
-        >'s opinionated, unstyled static blogging template built with
-        <a href="https://astro.build" target="_blank" rel="noopener noreferrer"
-          >Astro</a
-        >
-        and native CSS. astro-erudite uses no UI or CSS framework and contains
-        minimal dependencies.
+        Soy estudiante de quinto año de Ingeniería en Sistemas de Información en la UTN. 
+        Me gusta analizar problemas de negocio, resolverlos con software y escribir sobre lo que aprendo.
       </p>
       <p>
-        To use this template, check out the
-        <a
-          href="https://github.com/jktrn/astro-erudite"
-          target="_blank"
-          rel="noopener noreferrer"
-          >GitHub</a
-        >
-        repository. To learn more about why this template exists, read this blog
-        post: <a href="/blog/introducing-v2">Introducing astro-erudite v2</a>.
+        Trabajo principalmente con Java (Spring Boot), React, Next.js, PostgreSQL y Python. Lideré equipos de desarrollo en varios
+        proyectos académicos.
       </p>
+
     </prose-content>
+
+    <h2>Proyectos</h2>
+    <ul class="projects">
+      {projects.map((project) => <ProjectCard project={project} compact />)}
+    </ul>
+    <a class="all-link" href="/projects">Ver todos los proyectos →</a>
+    {posts.length > 0 && (
+      <>
+        <h2>Publicaciones</h2>
+        <ul class="posts">
+          {posts.map((post) => <BlogCard post={post} compact />)}
+        </ul>
+        <a class="all-link" href="/blog">Ver todas las publicaciones →</a>
+      </>
+    )}
   </dictionary-entry>
 </Layout>
 
@@ -74,26 +69,30 @@ import Layout from "@/layouts/Layout.astro"
       margin-block-end: var(--space-2xs);
     }
 
-    ol {
-      margin-block-start: var(--space-xs);
+    h2 {
+      font-size: 1.4rem;
+      margin-block: var(--space-l) var(--space-xs);
+      font-weight: var(--font-weight-medium);
+      color: var(--foreground);
+    }
+
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
       list-style: none;
+    }}
 
-      li {
-        padding-inline-start: 1em;
-        text-indent: -1em;
+    .posts {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+      list-style: none;
+    }
 
-        &::before {
-          content: counter(list-item);
-          display: inline-block;
-          inline-size: 1em;
-          text-indent: 0;
-          font-weight: var(--font-weight-medium);
-        }
-
-        + li {
-          margin-block-start: var(--space-3xs);
-        }
-      }
+    .all-link {
+      display: inline-block;
+      margin-block-start: var(--space-s);
     }
 
     hr {
