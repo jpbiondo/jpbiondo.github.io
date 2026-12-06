@@ -9,8 +9,6 @@ export const SITE = {
   description: "Portfolio de Juan Pablo Biondo, estudiante avanzado de Ingeniería en Sistemas de Información (UTN). Desarrollo full-stack con Java, React y PostgreSQL.",
   locale: "es-AR",
   dir: "ltr",
-  defaultPageImage: "/static/opengraph-image.png",
-  defaultPostImage: "/static/1200x630.png",
 } as const
 
 export const NAVIGATION = [
