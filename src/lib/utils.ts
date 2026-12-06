@@ -1,3 +1,13 @@
+export function formatMonth(date: Date): string {
+  return new Intl.DateTimeFormat("es-AR", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+    .format(date)
+    .replace(".", "")
+}
+
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat("en-US", {
     year: "numeric",
